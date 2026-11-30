@@ -19,12 +19,14 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
+import java.util.EnumMap;
 import java.util.List;
 
 public class PlayerStatueEntity extends LivingEntity {
     private static final EntityDataAccessor<CompoundTag> DATA_STATUE_TAG =
             SynchedEntityData.defineId(PlayerStatueEntity.class, EntityDataSerializers.COMPOUND_TAG);
 
+    private final EnumMap<EquipmentSlot, ItemStack> equipmentMap = new EnumMap<>(EquipmentSlot.class);
     private StatueData cachedData;
 
     public PlayerStatueEntity(EntityType<? extends LivingEntity> type, Level level) {
@@ -85,6 +87,11 @@ public class PlayerStatueEntity extends LivingEntity {
                 this.yHeadRotO = this.yHeadRot;
                 this.setXRot(data.headPitch());
                 this.setShiftKeyDown(data.crouching());
+                List<ItemStack> items = data.equipment();
+                EquipmentSlot[] slots = EquipmentSlot.values();
+                for (int i = 0; i < Math.min(items.size(), slots.length); i++) {
+                    this.setItemSlot(slots[i], items.get(i).copy());
+                }
             }
         }
     }
@@ -167,6 +174,16 @@ public class PlayerStatueEntity extends LivingEntity {
                 getItemBySlot(EquipmentSlot.CHEST),
                 getItemBySlot(EquipmentSlot.HEAD)
         );
+    }
+
+    @Override
+    public ItemStack getItemBySlot(EquipmentSlot slot) {
+        return this.equipmentMap.getOrDefault(slot, ItemStack.EMPTY);
+    }
+
+    @Override
+    public void setItemSlot(EquipmentSlot slot, ItemStack stack) {
+        this.equipmentMap.put(slot, stack);
     }
 
     @Override
