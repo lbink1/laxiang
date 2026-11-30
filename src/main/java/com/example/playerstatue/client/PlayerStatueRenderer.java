@@ -16,6 +16,8 @@ import net.minecraft.client.resources.DefaultPlayerSkin;
 import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.resources.ResourceLocation;
 
+import java.util.UUID;
+
 public class PlayerStatueRenderer extends LivingEntityRenderer<PlayerStatueEntity, PlayerModel<PlayerStatueEntity>> {
     private final PlayerModel<PlayerStatueEntity> wideModel;
     private final PlayerModel<PlayerStatueEntity> slimModel;
@@ -58,7 +60,7 @@ public class PlayerStatueRenderer extends LivingEntityRenderer<PlayerStatueEntit
         if (data != null) {
             return Minecraft.getInstance().getSkinManager().getInsecureSkin(data.profile().gameProfile());
         }
-        return DefaultPlayerSkin.getDefaultSkin();
+        return DefaultPlayerSkin.get(new UUID(0L, 0L));
     }
 
     @Override
