@@ -32,15 +32,28 @@ public record StatueData(
             ItemStack.OPTIONAL_CODEC.listOf().fieldOf("equipment").forGetter(StatueData::equipment)
     ).apply(instance, StatueData::new));
 
-    public static final StreamCodec<RegistryFriendlyByteBuf, StatueData> STREAM_CODEC = StreamCodec.composite(
-            ResolvableProfile.STREAM_CODEC, StatueData::profile,
-            ByteBufCodecs.FLOAT, StatueData::headYawOffset,
-            ByteBufCodecs.FLOAT, StatueData::headPitch,
-            ByteBufCodecs.FLOAT, StatueData::limbSwing,
-            ByteBufCodecs.FLOAT, StatueData::limbSwingAmount,
-            ByteBufCodecs.BOOL, StatueData::crouching,
-            ItemStack.OPTIONAL_STREAM_CODEC.apply(ByteBufCodecs.list()), StatueData::equipment,
-            StatueData::new
+    private static final StreamCodec<RegistryFriendlyByteBuf, List<ItemStack>> EQUIPMENT_LIST_CODEC =
+            ItemStack.OPTIONAL_STREAM_CODEC.apply(ByteBufCodecs.list());
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, StatueData> STREAM_CODEC = StreamCodec.of(
+            (buf, data) -> {
+                ResolvableProfile.STREAM_CODEC.encode(buf, data.profile());
+                buf.writeFloat(data.headYawOffset());
+                buf.writeFloat(data.headPitch());
+                buf.writeFloat(data.limbSwing());
+                buf.writeFloat(data.limbSwingAmount());
+                buf.writeBoolean(data.crouching());
+                EQUIPMENT_LIST_CODEC.encode(buf, data.equipment());
+            },
+            buf -> new StatueData(
+                    ResolvableProfile.STREAM_CODEC.decode(buf),
+                    buf.readFloat(),
+                    buf.readFloat(),
+                    buf.readFloat(),
+                    buf.readFloat(),
+                    buf.readBoolean(),
+                    EQUIPMENT_LIST_CODEC.decode(buf)
+            )
     );
 
     public static StatueData captureFromPlayer(Player target) {
