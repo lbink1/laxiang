@@ -1,0 +1,9 @@
+{
+  "item.playerstatue.snapshot_film": "Snapshot Film",
+  "entity.playerstatue.player_statue": "Player Statue",
+  "message.playerstatue.captured": "Captured snapshot of %s!",
+  "message.playerstatue.empty": "This film has not recorded any player yet!",
+  "tooltip.playerstatue.recorded": "Recorded Player: %s",
+  "tooltip.playerstatue.place_hint": "Right-click a block to place statue (right-click statue to rotate)",
+  "tooltip.playerstatue.empty_hint": "Right-click a player to capture, or sneak + right-click for selfie"
+}

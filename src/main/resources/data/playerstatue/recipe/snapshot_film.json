@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "APA",
+    " G "
+  ],
+  "key": {
+    "G": { "item": "minecraft:glass_pane" },
+    "A": { "item": "minecraft:amethyst_shard" },
+    "P": { "item": "minecraft:paper" }
+  },
+  "result": {
+    "id": "playerstatue:snapshot_film",
+    "count": 1
+  }
+}

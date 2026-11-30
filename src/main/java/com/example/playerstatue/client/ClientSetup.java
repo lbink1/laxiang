@@ -1,0 +1,15 @@
+package com.example.playerstatue.client;
+
+import com.example.playerstatue.PlayerStatueMod;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+
+@EventBusSubscriber(modid = PlayerStatueMod.MODID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+public class ClientSetup {
+    @SubscribeEvent
+    public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(PlayerStatueMod.PLAYER_STATUE.get(), PlayerStatueRenderer::new);
+    }
+}

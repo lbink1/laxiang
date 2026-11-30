@@ -1,0 +1,9 @@
+{
+  "item.playerstatue.snapshot_film": "留影胶片",
+  "entity.playerstatue.player_statue": "玩家雕像",
+  "message.playerstatue.captured": "已定格 %s 的瞬间影像！",
+  "message.playerstatue.empty": "这张胶片还没有记录任何玩家！",
+  "tooltip.playerstatue.recorded": "已记录玩家: %s",
+  "tooltip.playerstatue.place_hint": "右键方块即可摆放雕像（放置后右键可旋转）",
+  "tooltip.playerstatue.empty_hint": "右键其他玩家拍照，或潜行右键拍摄自己"
+}
